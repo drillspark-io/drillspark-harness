@@ -306,7 +306,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/file-saved-lint.js" docs/harness/<ハーネ�
 **まとめて描かない。** 最初の1枚はルート図（骨格）で、骨格が違うと下のドリルダウンが全部無駄になる。
 
 ```
-図を1枚描く → 構造 lint → 保存 → show_project でその図を出す → 【承認ゲート】この図でよいか → 残りがあれば次の1枚へ
+図を1枚描く → 構造 lint と validate_diagram → 保存 → [読み戻し照合](../../reference/diagram-readback.md) → show_project でその図を出す → 【承認ゲート】この図でよいか → 残りがあれば次の1枚へ
 ```
 
 **図を画面に出すのはゲートの直前に1回だけ。** `show_project(project_id, "<その図のキー>")` は、Claude Desktop では

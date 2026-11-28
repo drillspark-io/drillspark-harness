@@ -5,6 +5,7 @@ carries no version of its own.
 
 ## Unreleased
 
+- Verify diagram saves in both Claude Code and Codex by reading back every changed diagram and comparing it to the normalized draft. Document how to preserve metadata on full replacement and how to model rule checks, independent reviews, and human approval using existing diagram formats.
 - Input/output contracts, Single Agent Loop 4-criteria gate, strict flow lint, and deterministic skill evals:
   - Require both **inputs** and **outputs** per step in `reference/設計.md.template`, `reference/workflow-contract.md`, `reference/harness-design-criteria.md`, `agents/harness-design-reviewer.md`, `agents/harness-evaluator.md`, and `skills/harness-implement/*`, and upgrade step-boundary verification from `test -s` to structural checks (headings, columns, JSON keys) at step entry and exit.
   - Add `--check-io` to `scripts/process-coverage.js` to mechanically verify that every step in `root` defines inputs/outputs and that any `shape: doc` document node connected in `root` also exists in its child drilldown diagram (`IO_MISMATCH`).
