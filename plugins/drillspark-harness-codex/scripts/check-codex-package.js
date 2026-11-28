@@ -20,6 +20,7 @@ function check(root) {
   }
   for(const name of ['harness-asis-reviewer','harness-design-reviewer','harness-evaluator','process-expert','process-improve-reviewer'])need('agents/'+name+'.md');
   for(const name of ['runtime.md','MAPPING.md','workflow-contract.md','drillspark-setup.md','harness-design-criteria.md','business-improvement-tables.md','business-improvement-criteria.md','visualization-map.md'])need('reference/'+name);
+  need('scripts/diagram-readback.js');
   const hooks=JSON.parse(fs.readFileSync(path.join(root,'hooks/hooks.json'),'utf8'));
   const groups=hooks.hooks.PreToolUse;
   for(const tool of ['apply_patch','Bash','mcp__drillspark__update_diagram']) {

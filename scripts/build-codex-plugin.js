@@ -51,11 +51,11 @@ function files() {
     hooks:[{type:'command',command:'node "${PLUGIN_ROOT}/scripts/codex-guard.js"',timeout:60}],
   }]}},null,2)+'\n');
   for (const file of ['LICENSE','NOTICE']) copy(file);
-  const scripts = ['codex-guard','diagram-lint','file-saved-lint','harness-freeze-guard','harness-view-build',
+  const scripts = ['codex-guard','diagram-lint','diagram-readback','file-saved-lint','harness-freeze-guard','harness-view-build',
     'harness-view-guard','harness-view-lint','process-abc','process-coverage','process-plan-lint',
     'process-table-lint','process-write-guard','animal-office-lint','check-codex-package','merge-codex-hooks','prepare-inventory-site'];
   for (const name of scripts) copy('scripts/'+name+'.js');
-  for (const name of ['business-improvement-tables.md','business-improvement-criteria.md','workflow-contract.md','ecrs-proposals.md','delegation-proposal.md']) {
+  for (const name of ['business-improvement-tables.md','business-improvement-criteria.md','workflow-contract.md','diagram-readback.md','ecrs-proposals.md','delegation-proposal.md']) {
     set('reference/'+name, project(read('reference/'+name)));
   }
   let criteria = project(read('reference/harness-design-criteria.md'));

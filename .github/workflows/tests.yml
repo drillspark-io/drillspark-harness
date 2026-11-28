@@ -28,3 +28,5 @@ jobs:
         run: node scripts/check-codex-package.js plugins/drillspark-harness-codex
       - name: Test Codex guards, packaging and configuration integration
         run: node --test tests/codex-guard.test.js tests/codex-package.test.js tests/codex-config.test.js
+      - name: Test diagram save verification
+        run: node --test tests/diagram-readback.test.js
