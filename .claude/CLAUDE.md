@@ -37,6 +37,7 @@ skills/harness-implement/   目的を考える → … → 評価する（6工�
 skills/harness-compose/     統合する（1工程）。settings.json・CLAUDE.md・合格条件をここだけで束ねる
 skills/harness-improve/     改善する（1工程）
 skills/harness-visualize/   可視化する（工程ではなく処理。連鎖に入らず単独で呼べる）
+skills/animal-office-view/  図を「動物たちの会社」の3Dページにする（処理。単独で呼べる）
 skills/process-improve/     業務を棚卸しして改善する（5工程）
 skills/process-improve-view/  改善計画を1枚にする（処理）
 agents/                     レビュー役と評価役。生成側から分離されている
@@ -45,4 +46,11 @@ scripts/                    図・可視化 HTML・業務改善の lint と ABC 
 hooks/hooks.json            柵（PreToolUse）をプラグインとして配る定義
 tests/                      lint と柵の期待挙動を固定するサンプル＋ランナー（件数は run.sh の出力から取る。手で数えない）
 .claude-plugin/             plugin.json と marketplace.json（このリポジトリ自身が単独プラグインのマーケットプレース）
+platforms/codex/            Codex 版だけに固有の入口・対応表（原本）
+plugins/drillspark-harness-codex/   Codex 版の配布物。scripts/build-codex-plugin.js の生成物なので直接編集しない（--check で照合）
+assets/animal-office/       animal-office-view の3D実行部品と動物モデル
+evals/                      スキル評価（skills-eval.json）と実行評価の素材
+docs/                       設計メモ・Codex の原本/配布の対応・公開前チェック・図の写し
 ```
+
+原本と配布物の対応は `docs/codex-development.md`。
