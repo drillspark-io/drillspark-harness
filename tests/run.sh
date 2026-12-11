@@ -558,15 +558,32 @@ if command -v claude >/dev/null 2>&1; then
   # 例外は plugin.json の icon だけ。Claude Code（2.1.283〜）は「未知のフィールド。読み込み時に無視するので残してよい」と警告するが、
   # Claude ディレクトリは icon を掲載に読む（開発者ポータルが "No icon" を警告し、icon を足すと
   # "the directory reads a few of these (such as icon) for the listing" に変わった。2026-09-26 確認）。
-  vout=$(claude plugin validate . 2>&1); vgot=$?
-  others=$(printf '%s\n' "$vout" | grep '❯' | grep -v "plugin.json → icon: Unknown field 'icon'" | grep -v "This folder also holds a marketplace manifest.")
-  if [ "$vgot" -eq 0 ] && [ -z "$others" ]; then
+  # 判定は公式の機械可読な出力（--json）を tests/validate-judge.js で読む。人が読む表示の ❯ 行は
+  # 警告にも「Provides:」の一覧にも使われるため、行の見た目では区別できない。
+  vout=$(claude plugin validate . --json 2>&1); vgot=$?
+  vjudge=$(printf '%s' "$vout" | node tests/validate-judge.js "$vgot"); vjgot=$?
+  if [ "$vjgot" -eq 0 ]; then
     echo "  PASS claude plugin validate .  (exit 0 / 警告は icon の1件まで)"
   else
     echo "  FAIL claude plugin validate .  (exit $vgot)"
-    printf '%s\n' "$vout" | sed 's/^/        /'
+    printf '%s\n' "$vjudge" | sed 's/^/        /'
     fail=1
   fi
+  # 判定そのものの回帰: 正常な出力は通し、警告・エラー・異常終了・壊れた出力は止める
+  vj() { printf '%s' "$2" | node tests/validate-judge.js "$3" >/dev/null; [ $? -eq "$1" ]; }
+  vok='{"success":true,"manifest":{"errors":[],"warnings":[],"notes":[]},"contents":[],"provides":{"hooks":[{"event":"PreToolUse"}],"skills":[{"name":"s"}]},"advice":[],"directory":{"findings":[],"failure":null,"notes":["This folder also holds a marketplace manifest."]}}'
+  vicon='{"success":true,"manifest":{"errors":[],"warnings":["plugin.json → icon: Unknown field '"'icon'"'. Ignored at load time."],"notes":[]},"contents":[],"provides":{},"directory":{"findings":[],"failure":null}}'
+  vwarn='{"success":true,"manifest":{"errors":[],"warnings":["plugin.json → foo: Unknown field '"'foo'"'"],"notes":[]},"contents":[],"provides":{},"directory":{"findings":[]}}'
+  vwarn2='{"success":true,"manifest":{"errors":[],"warnings":[],"notes":[]},"contents":[{"file":"skills/x/SKILL.md","errors":[],"warnings":["missing description"]}],"provides":{},"directory":{"findings":[]}}'
+  verr='{"success":false,"manifest":{"errors":["invalid JSON"],"warnings":[]},"contents":[],"provides":{}}'
+  vcase() { if vj "$1" "$2" "$3"; then echo "  PASS validate 判定: $4"; else echo "  FAIL validate 判定: $4"; fail=1; fi; }
+  vcase 0 "$vok"    0 "正常な出力（Provides の一覧と注記があっても通す）"
+  vcase 0 "$vicon"  0 "無害な既知の警告 icon の1件は通す"
+  vcase 1 "$vwarn"  0 "icon 以外の警告は止める"
+  vcase 1 "$vwarn2" 0 "contents の中の警告も止める"
+  vcase 1 "$verr"   1 "errors と異常終了は止める"
+  vcase 1 "$vok"    1 "出力が正常でも終了コードが 0 でなければ止める"
+  vcase 1 "not json" 0 "JSON として読めない出力は止める（検査を飛ばさない）"
 else
   echo "  SKIP claude コマンドが無い"
 fi
