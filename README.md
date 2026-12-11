@@ -6,6 +6,8 @@ Choose your host: the instructions below are for **Claude Code**. A separate **C
 is available in [plugins/drillspark-harness-codex](plugins/drillspark-harness-codex/README.md).
 Both editions share workflow rules, review criteria and validation scripts. Codex host activation
 and live MCP workflows still require the [release checks](docs/codex-release-checklist.md).
+Which files are the source and which are generated:
+[docs/codex-development.md](docs/codex-development.md) (Japanese).
 
 **Draw the workflow before Claude Code builds its own configuration. Then let a different AI grade the result.**
 

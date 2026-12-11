@@ -6,6 +6,7 @@
 **[Codex preview版の導入はこちら](plugins/drillspark-harness-codex/README.md)**。
 業務の手順・評価基準・検証スクリプトは共通で、プラグインは別々に導入できます。
 Codexの実機での有効化・MCP作図は [公開前の確認表](docs/codex-release-checklist.md) で別途確認します。
+どのファイルが原本でどれが生成物かは [docs/codex-development.md](docs/codex-development.md) にあります。
 
 **Claude Code の設定を、先に業務の図を描いてから作る。作ったものは、作った AI とは別の AI が採点する。**
 
