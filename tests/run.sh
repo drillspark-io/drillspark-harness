@@ -572,13 +572,33 @@ if command -v claude >/dev/null 2>&1; then
   # 判定そのものの回帰: 正常な出力は通し、警告・エラー・異常終了・壊れた出力は止める
   vj() { printf '%s' "$2" | node tests/validate-judge.js "$3" >/dev/null; [ $? -eq "$1" ]; }
   vok='{"success":true,"manifest":{"errors":[],"warnings":[],"notes":[]},"contents":[],"provides":{"hooks":[{"event":"PreToolUse"}],"skills":[{"name":"s"}]},"advice":[],"directory":{"findings":[],"failure":null,"notes":["This folder also holds a marketplace manifest."]}}'
-  vicon='{"success":true,"manifest":{"errors":[],"warnings":["plugin.json → icon: Unknown field '"'icon'"'. Ignored at load time."],"notes":[]},"contents":[],"provides":{},"directory":{"findings":[],"failure":null}}'
+  # icon の既知警告は、実 CLI の未知フィールド警告と同じ形（path / message / code）・plugin.json の manifest.warnings・1件までだけ通す
+  IC="Unknown field 'icon'. Claude Code ignores it at load time."
+  vw() { printf '{"success":true,"manifest":{"file":"%s","errors":[],"warnings":[%s]},"contents":[%s],"provides":{},"directory":{"findings":[],"failure":null}}' "$1" "$2" "$3"; }
+  wi="{\"path\":\"icon\",\"message\":\"$IC\",\"code\":null}"
+  vicon=$(vw "/x/.claude-plugin/plugin.json" "$wi" "")
+  vicon2=$(vw "/x/.claude-plugin/plugin.json" "$wi,$wi" "")
+  viconmk=$(vw "/x/.claude-plugin/marketplace.json" "$wi" "")
+  viconct=$(vw "/x/.claude-plugin/plugin.json" "" "{\"file\":\"skills/x/SKILL.md\",\"errors\":[],\"warnings\":[$wi]}")
+  viconfld=$(vw "/x/.claude-plugin/plugin.json" "{\"path\":\"iconx\",\"message\":\"$IC\",\"code\":null}" "")
+  viconlong=$(vw "/x/.claude-plugin/plugin.json" "{\"path\":\"icon\",\"message\":\"$IC Also the file is missing.\",\"code\":null}" "")
+  viconpart=$(vw "/x/.claude-plugin/plugin.json" "{\"path\":\"icon\",\"message\":\"Unknown field 'icon'\",\"code\":null}" "")
+  viconstr=$(vw "/x/.claude-plugin/plugin.json" "\"plugin.json → icon: Unknown field 'icon'.\"" "")
+  vicon_other=$(vw "/x/.claude-plugin/plugin.json" "$wi,{\"path\":\"foo\",\"message\":\"Unknown field 'foo'. Claude Code ignores it at load time.\",\"code\":null}" "")
   vwarn='{"success":true,"manifest":{"errors":[],"warnings":["plugin.json → foo: Unknown field '"'foo'"'"],"notes":[]},"contents":[],"provides":{},"directory":{"findings":[]}}'
   vwarn2='{"success":true,"manifest":{"errors":[],"warnings":[],"notes":[]},"contents":[{"file":"skills/x/SKILL.md","errors":[],"warnings":["missing description"]}],"provides":{},"directory":{"findings":[]}}'
   verr='{"success":false,"manifest":{"errors":["invalid JSON"],"warnings":[]},"contents":[],"provides":{}}'
   vcase() { if vj "$1" "$2" "$3"; then echo "  PASS validate 判定: $4"; else echo "  FAIL validate 判定: $4"; fail=1; fi; }
   vcase 0 "$vok"    0 "正常な出力（Provides の一覧と注記があっても通す）"
   vcase 0 "$vicon"  0 "無害な既知の警告 icon の1件は通す"
+  vcase 1 "$vicon2" 0 "同じ icon 警告の2件目は止める（1件まで）"
+  vcase 1 "$viconmk" 0 "plugin.json 以外の manifest の icon 警告は止める"
+  vcase 1 "$viconct" 0 "contents 内の icon 警告は止める"
+  vcase 1 "$viconfld" 0 "別フィールド（path が icon でない）は止める"
+  vcase 1 "$viconlong" 0 "icon の語を含む長い別メッセージは止める（部分一致で通さない）"
+  vcase 1 "$viconpart" 0 "メッセージが完全一致でない icon 警告は止める"
+  vcase 1 "$viconstr" 0 "文字列形式の警告は例外にしない"
+  vcase 1 "$vicon_other" 0 "icon の1件があっても別の警告があれば止める"
   vcase 1 "$vwarn"  0 "icon 以外の警告は止める"
   vcase 1 "$vwarn2" 0 "contents の中の警告も止める"
   vcase 1 "$verr"   1 "errors と異常終了は止める"
