@@ -174,6 +174,8 @@ Every agent reports findings and never edits files.
 | `process-expert` | Proposes stages and tasks for a job from an expert's point of view |
 | `process-improve-reviewer` | Judges process-improvement outputs against their criteria file |
 
+<a name="hooks"></a>
+
 ### Guards (hooks)
 
 Installing adds three guard scripts, registered as PreToolUse hooks, plus one PostToolUse hook on
