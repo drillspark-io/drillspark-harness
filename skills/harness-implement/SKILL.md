@@ -271,7 +271,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/file-saved-lint.js" docs/harness/<ハーネ�
 **1処理＝1 DrillSpark プロジェクト。** 図の書き方は `get_diagram_rules()` と MAPPING.md 2節。
 
 **`create_project` の直後に、`処理/<処理名>/図.md` に URL を書く**（描き終えてからではなく、作った直後）。
-プラグインの柵は、業務一覧の「図の在りか」にも `docs/harness/` の .md にも無いプロジェクトへの `update_diagram` を止める。
+更新前に対象のプロジェクトと図キーを確認する（[フックの検査範囲](../../reference/diagram-readback.md)）。
 **業務一覧の「図の在りか」には書かない。** あの列は process-improve の欄で、`改善後:` は**その業務の改善後の図**の置き場。
 ハーネスの図を書くと、次に process-improve か harness-implement を動かしたとき、ハーネスの図を業務の改善後として読む。
 
