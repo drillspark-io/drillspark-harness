@@ -481,7 +481,7 @@ Task → process-improve-reviewer
 | `業務改善/*.md` への Write／Edit で表の検査に落ちる内容 | `業務改善/` の外に書かないこと |
 | `業務改善/*.html` への Write で1枚の検査に落ちる内容 | |
 | Bash のリダイレクトで `業務改善/` に書くこと | |
-| [取り違えの検査](../../reference/diagram-readback.md)で記録が見つからない図への `update_diagram` | 自分が作り、業務一覧の「図の在りか」に記録した図だけを更新すること |
+| [取り違えの検査](../../reference/diagram-readback.md)で記録が見つからない図への `update_diagram` | 業務一覧の「図の在りか」で更新対象を照合し、上記の書き込み範囲と承認範囲を守ること |
 
 ## 教訓（最大10行・超えたら統合してから追記）
 
