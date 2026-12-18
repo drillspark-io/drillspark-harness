@@ -184,7 +184,7 @@ DrillSpark `create_project`. Nothing is written to your `settings.json`.
 | Guard | Stops |
 |---|---|
 | `harness-view-guard.js` | Overwriting a visualization page, writes past the fix limit, a page that fails its lint |
-| `process-write-guard.js` | Tables under `業務改善/` that fail their lint, writes through scripts or redirects, `update_diagram` on a DrillSpark project the plugin did not record |
+| `process-write-guard.js` | Tables under `業務改善/` that fail their lint, writes through scripts or redirects, `update_diagram` when the project check below finds no record |
 | `harness-freeze-guard.js` | Changing or removing rows of a frozen pass-condition file |
 
 Everything else passes immediately (one `node` start, about 100 ms). Switch off with
@@ -193,11 +193,13 @@ Everything else passes immediately (one `node` start, about 100 ms). Switch off 
 What the hooks read, write and send:
 
 - **Read**: the tool input Claude Code passes to the hook (file path, content, command, diagram ID),
-  and the files the plugin's own lints check.
+  and the files the plugin's own lints check. For `update_diagram`, the guard looks up the
+  supplied project ID in the creation log. If the ID is missing and the working directory
+  contains `業務改善/業務一覧.md` or `docs/harness/`, it searches Markdown files under that
+  directory and blocks the update if it finds no match. A match does not grant permission to edit.
 - **Write**: one file only. After DrillSpark `create_project`, `process-write-guard.js` records the
   new project's ID, the working directory and a timestamp in
-  `~/.drillspark-harness/created-projects.json` (latest 200 entries), so it can tell your own
-  diagrams from someone else's on `update_diagram`. Override the path with
+  `~/.drillspark-harness/created-projects.json` (latest 200 entries) for the project check. Override the path with
   `DRILLSPARK_HARNESS_CREATED_STORE`. Delete the file to reset it.
 - **Send**: nothing. The hooks make no network requests; they start only `node` on the plugin's own
   scripts. Diagrams reach DrillSpark only through the MCP server you connect yourself.
