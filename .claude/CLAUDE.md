@@ -4,7 +4,7 @@ DrillSpark の BPMN 図を Claude Code の実設定へ落とすプラグイン�
 
 **作業を始める前に `_internal/HANDOFF.md` を読む**（git 管理外。オーナーの手元にだけある）。
 現在の状態・未決の判断・既知の欠陥・外にある関連物が全部そこにある。
-無い環境（clone した先）では `README.md` の Status と `CHANGELOG.md` から始める。
+無い環境（clone した先）では [検証状況と既知の制約](../docs/design-notes.md#status-and-known-limitations) と [変更履歴](../CHANGELOG.md) から始める。
 
 ## コマンド
 
