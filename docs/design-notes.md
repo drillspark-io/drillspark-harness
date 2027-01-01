@@ -22,24 +22,24 @@ The plugin covers **two subjects with the same method**.
 | | Subject | Where the current state comes from |
 |---|---|---|
 | `harness-*` | A Claude Code harness | The `.claude/` files, read by the agent |
-| `process-*` | **A human's actual work** | **Interviews.** There are no files to read |
+| `process-*` | **A human's actual work** | The user's inventory sheet or interview answers |
 
-That inversion is the whole difference. `harness-improve` is built on *"finding facts is my job;
-ask the owner only for purpose."* For human work there is no `.claude/` to grep, so the facts come
-from asking too. Everything else transfers: one diagram grown in conversation rather than a
-before-and-after pair, unreadable spots drawn as flagged nodes rather than guessed, loops with a
-limit **and** a destination, and a criteria file the generating side cannot edit.
+Both methods flag gaps, give loops a limit and a destination, and use criteria the generating
+side cannot edit. They differ in how they [handle diagrams](../reference/workflow-contract.md).
+`harness-improve` revises one diagram per workflow with the owner. `process-improve` keeps
+the approved current diagram and draws the proposed process separately so the user can
+compare the two.
 
-`skills/process-improve/` is for **someone who has never done process improvement** — an ordinary
-employee looking at their own job. It builds a table of their work — where the `Artifact` tool is
-available it publishes a small inventory sheet (`skills/process-improve/assets/棚卸しシート.html`,
-one row per task, auto-saved to the artifact's database) and reads the rows back instead of
-interviewing one question at a time; without it, the interview remains — ranks it by time using
-ABC analysis *by machine* (the user is never asked to compute a cumulative percentage), draws the
-one or two heaviest as a DrillSpark diagram, walks ECRS in order — **eliminate, combine, rearrange,
-simplify, asked one question at a time** rather than "please suggest improvements" — and ends with
-a hand-off note listing which steps to give to an AI and how far (H1–H5), which operations need a
-human approval, and how much time that would save.
+`skills/process-improve/` is for **someone who has never done process improvement**. With
+`Artifact`, the user fills in one row per task on the inventory sheet
+(`skills/process-improve/assets/棚卸しシート.html`). The skill reads back the auto-saved rows.
+Otherwise it asks about the work one question at a time. A script ranks tasks by time using
+ABC analysis. The user chooses one or two tasks and confirms how the work is done.
+
+The AI considers what to eliminate, combine, rearrange and simplify (ECRS), in that order,
+then [proposes changes](../reference/ecrs-proposals.md). The user checks feasibility and
+decides what to adopt. The hand-off note records which steps to give to an AI and how far
+(H1–H5), which operations need human approval, and the estimated time savings.
 
 **It never implements anything, and it never connects saved time to anyone's performance review.**
 Both are stated as out of scope, because eliminating a step is a proposal about someone's job.
