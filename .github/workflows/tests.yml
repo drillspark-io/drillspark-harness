@@ -30,3 +30,5 @@ jobs:
         run: node --test tests/codex-guard.test.js tests/codex-package.test.js tests/codex-config.test.js
       - name: Test diagram save verification
         run: node --test tests/diagram-readback.test.js
+      - name: Check workspace instructions and skill links
+        run: node --test tests/workspace-skills.test.js

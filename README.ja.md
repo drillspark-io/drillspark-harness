@@ -188,6 +188,12 @@ skill と agent の本文は日本語で、これが正本です。英語版が�
 
 ## 貢献
 
+clone した先では [AGENTS.md](AGENTS.md) から始めてください。Claude Code は [`.claude/CLAUDE.md`](.claude/CLAUDE.md) からこのファイルを読み込みます。
+Codex と Antigravity（`agy`）はビルドせずに [7つのスキル](.agents/skills/) を使えます。
+Antigravity は Claude Code 版の手順で Claude Code 用の設定を作ります。
+Codex は Codex 版の手順を使い、3D 表示だけは Claude Code 版と共通です。
+この入口だけではプラグインの hook は有効にならず、DrillSpark への接続も別途必要です。
+
 issue と pull request は [github.com/drillspark-io/drillspark-harness](https://github.com/drillspark-io/drillspark-harness) へ。
 PR の前に `bash tests/run.sh` と `claude plugin validate . --strict` を通してください。
 

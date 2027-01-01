@@ -223,6 +223,12 @@ edition, open an [issue](https://github.com/drillspark-io/drillspark-harness/iss
 
 ## Contributing
 
+When working in a clone, start with [AGENTS.md](AGENTS.md). Claude Code imports it through
+[`.claude/CLAUDE.md`](.claude/CLAUDE.md). Codex and Antigravity (`agy`) can use the seven [workspace skills](.agents/skills/)
+without a build. Antigravity follows the Claude Code workflows and targets Claude Code
+configuration. Codex uses its own workflows and shares the 3D view builder with Claude Code.
+Workspace skills alone do not install plugin hooks or connect DrillSpark.
+
 Issues and pull requests: [github.com/drillspark-io/drillspark-harness](https://github.com/drillspark-io/drillspark-harness).
 Run `bash tests/run.sh` and `claude plugin validate . --strict` before opening a PR.
 
