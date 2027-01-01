@@ -79,10 +79,11 @@ What happens:
    ![The inventory sheet: one row per task with name, owner, count × duration, measured or estimated, and purpose; the monthly total is computed](docs/images/inventory-sheet.jpg)
 2. **Tasks are ranked by time.** A script does the ABC analysis. Anything you could not answer
    stays visible as 「未確認: ask so-and-so」 rather than a blank.
-3. **The heaviest task becomes a diagram**, one stage at a time, each confirmed with you. Whatever
-   the expert agent filled in from general knowledge is marked 「一般例」.
-4. **Improvements are asked one question at a time** — eliminate, combine, rearrange, simplify
-   (ECRS). The proposal is drawn as a to-be diagram next to the as-is one.
+3. **You choose what to improve.** Review the diagram of the current process, then the tasks
+   within each stage. The expert marks anything drawn from general knowledge as 「一般例」.
+4. **The AI [proposes changes](reference/ecrs-proposals.md)** based on the diagram you approved.
+   It considers what to eliminate, combine, rearrange and simplify (ECRS), in that order.
+   You compare the current diagram with a separate proposed diagram and decide what to adopt.
 5. **A one-page hand-off is produced**: which tasks to give to AI and how far (H1–H5), where a
    person approves, how much time it saves. Nothing is implemented.
 
